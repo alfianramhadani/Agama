@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amanah Digital — Pengelola Tugas dan Waktu Mahasiswa</title>
+  <meta name="claude:search"
+    content="Halaman web Amanah Digital, aplikasi pengelola tugas dan waktu untuk mahasiswa. Memuat prioritas tugas cerdas, agenda adaptif, timer fokus dan jeda, pengingat salat sesuai jadwal pilihan pengguna, serta refleksi harian, dengan demo interaktif. Tampilan hijau dan emas, mirip landing page aplikasi produktivitas.">
+  `n
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <nav><a class="logo" href="#"><i>✦</i>Amanah Digital</a><a class="cta" href="#coba">Coba planner</a></nav>
+
+    <header class="hero">
+      <span class="tag">Untuk mahasiswa</span>
+      <h1>Kelola waktu sebagai <em>amanah</em>, bukan beban</h1>
+      <p>Jadwal kuliah, tugas, pengingat salat, serta waktu belajar dan istirahat — dalam satu tempat yang membantumu
+        disiplin tanpa kehilangan keseimbangan.</p>
+      <a class="btn" href="#coba">Mulai atur harimu</a>
+    </header>
+
+    <section id="fitur">
+      <h2>Semua yang kamu perlukan dalam satu hari</h2>
+      <p class="lead">Dirancang untuk ritme kehidupan mahasiswa: padat, berubah-ubah, dan tetap perlu ruang untuk
+        beribadah dan beristirahat.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ic">📚</div>
+          <h3>Jadwal kuliah</h3>
+          <p>Catat kelas, ruang, dan dosen. Lihat satu minggu sekaligus agar tidak ada yang terlewat.</p>
+        </div>
+        <div class="card">
+          <div class="ic">✅</div>
+          <h3>Manajer tugas</h3>
+          <p>Tenggat, prioritas, dan progres. Pecah tugas besar menjadi langkah kecil yang bisa diselesaikan.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🕌</div>
+          <h3>Pengingat salat</h3>
+          <p>Waktu salat menjadi jangkar harian. Jadwal belajar otomatis memberi jeda di sekitarnya.</p>
+        </div>
+        <div class="card">
+          <div class="ic">⏳</div>
+          <h3>Belajar dan istirahat</h3>
+          <p>Sesi fokus dengan jeda terjadwal, supaya semangat bertahan sampai akhir semester.</p>
+        </div>
+        <div class="card">
+          <div class="ic">⚖️</div>
+          <h3>Meter keseimbangan</h3>
+          <p>Pantau porsi ibadah, belajar, dan istirahat. Pengingat lembut jika ada yang terabaikan.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🌱</div>
+          <h3>Refleksi harian</h3>
+          <p>Tutup hari dengan evaluasi singkat: apa yang sudah ditunaikan, apa yang perlu diperbaiki besok.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="coba">
+      <h2>Coba Amanah Digital</h2>
+      <p class="lead">Semua berjalan di perangkatmu dan tersimpan di browser ini. Ubah tugas atau jadwal salat, lalu
+        lihat agenda menyesuaikan.</p>
+      <div class="alert" id="alert" role="alert" hidden></div>
+      <div class="box">
+        <div class="tabs" role="tablist">
+          <button class="tab on" type="button" data-p="p1">Tugas</button>
+          <button class="tab" type="button" data-p="p2">Agenda</button>
+          <button class="tab" type="button" data-p="p3">Fokus</button>
+          <button class="tab" type="button" data-p="p4">Refleksi</button>
+        </div>
+        <p class="note" id="toast" aria-live="polite"></p>
+        <div class="panel" id="p1">
+          <div class="row">
+            <label class="f grow">Tugas<input id="tt" type="text" maxlength="60"
+                placeholder="Contoh: Makalah Etika"></label>
+            <label class="f">Tenggat<input id="td" type="datetime-local"></label>
+            <label class="f">Durasi (menit)<input id="tm" type="number" min="15" step="15" value="90"></label>
+            <button class="btn" id="ta" type="button">Tambah</button>
+          </div>
+          <ul id="tl"></ul>
+          <p class="note">Urutan disusun dari tenggat dan durasi. Makin sempit waktu efektif (sekitar 40% dari waktu
+            tersisa, di luar tidur, salat, dan makan) dibanding pekerjaan yang tersisa, makin atas posisinya.</p>
+        </div>
+        <div class="panel" id="p2" hidden>
+          <div id="adapt" class="adapt" hidden></div>
+          <p class="sans" id="psum"></p>
+          <ul id="plan" class="plan"></ul>
+          <details open>
+            <summary>Jadwal salat pilihanmu</summary>
+            <div class="row" id="prs"></div>
+            <p class="note">Kosongkan untuk menonaktifkan. Jam di atas hanya contoh, sesuaikan dengan kotamu. Pengingat
+              muncul selama halaman ini terbuka.</p>
+          </details>
+        </div>
+        <div class="panel" id="p3" hidden>
+          <div class="row">
+            <label class="f grow">Tugas yang dikerjakan<select id="ft"></select></label>
+            <label class="f">Fokus<select id="fl">
+                <option value="25">25 menit</option>
+                <option value="45">45 menit</option>
+                <option value="60">60 menit</option>
+              </select></label>
+            <label class="f">Jeda<select id="fb">
+                <option value="5">5 menit</option>
+                <option value="10">10 menit</option>
+              </select></label>
+          </div>
+          <div class="clock">
+            <div class="sans note" id="ph">Fokus</div>
+            <div id="clk">45:00</div>
+          </div>
+          <div class="row c"><button class="btn" id="go" type="button">Mulai</button><button class="chip" id="ps"
+              type="button">Jeda</button><button class="chip" id="rs" type="button">Ulang</button></div>
+          <p class="note" id="cy"></p>
+          <p class="note">Setiap 3 sesi fokus, jeda otomatis menjadi 20 menit. Menit fokus yang selesai mengurangi sisa
+            pekerjaan tugas.</p>
+        </div>
+        <div class="panel" id="p4" hidden>
+          <p class="sans">Bagaimana hari ini? Ini alat refleksi pribadimu, tanpa skor.</p>
+          <div id="rq"></div>
+          <label class="f">Catatan singkat (opsional)<input id="rn" type="text" maxlength="120"></label>
+          <div class="row" style="margin-top:12px"><button class="btn" id="rsv" type="button">Simpan refleksi</button>
+          </div>
+          <p class="sans" id="rf"></p>
+          <ul id="rh" class="plan"></ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="values">
+        <h2>Disiplin, amanah, dan keseimbangan</h2>
+        <div class="grid">
+          <div>
+            <h3>Disiplin</h3>
+            <p>Konsisten melakukan hal kecil setiap hari lebih berharga daripada semangat besar yang cepat padam.</p>
+          </div>
+          <div>
+            <h3>Amanah</h3>
+            <p>Waktu, kesempatan kuliah, dan kepercayaan orang tua adalah titipan yang layak dijaga dan ditunaikan.</p>
+          </div>
+          <div>
+            <h3>Keseimbangan</h3>
+            <p>Belajar, ibadah, dan istirahat saling menguatkan. Tubuh yang cukup tidur membuat pikiran lebih jernih.
+            </p>
+          </div>
+        </div>
+        <blockquote>“Tunaikan yang menjadi tanggung jawabmu hari ini, dengan tenang dan sebaik kemampuan.”</blockquote>
+      </div>
+    </section>
+
+    <footer>NAMA : Alfian Syahrul Ramadhani
+      <br>
+      NIM : 260401100182
+      <br>
+      Amanah Digital — dibuat untuk mahasiswa yang ingin tertata dan tenang.
+    </footer>
+  </div>`n
+  <script src="script.js" defer></script>
+</body>
+
+</html>
